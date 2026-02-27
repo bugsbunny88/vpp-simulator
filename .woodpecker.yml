@@ -1,0 +1,23 @@
+steps:
+  - name: build
+    image: rust:1.85
+    commands:
+      - cargo build --release
+
+  - name: test
+    image: rust:1.85
+    commands:
+      - cargo test --verbose
+      - cargo test --features api --verbose
+      - cargo test --features tui --verbose
+
+  - name: lint
+    image: rust:1.85
+    commands:
+      - cargo clippy -- -D warnings
+
+  - name: deny
+    image: rust:1.85
+    commands:
+      - cargo install cargo-deny
+      - cargo deny check licenses bans sources
